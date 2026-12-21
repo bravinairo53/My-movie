@@ -1,1 +1,53 @@
-
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOVE IN ELDORET - Code Movie</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0a0a;color:#fff;font-family:Arial;text-align:center}
+.top{padding:20px;background:linear-gradient(180deg,#ff6b35,#c9184a)}h1{margin:0;font-size:32px} p{opacity:.9}
+.poster{width:92%;max-width:420px;border-radius:20px;margin:15px auto;display:block;box-shadow:0 10px 40px #ff6b3555}
+.card{width:92%;max-width:520px;background:#1a1a1a;margin:15px auto;padding:20px;border-radius:20px;text-align:left;min-height:260px}
+.scene{font-size:12px;color:#ffb703;letter-spacing:2px}.dialog{font-size:19px;line-height:1.6;margin:12px 0}
+.name{color:#ff6b35;font-weight:900}
+.btn{background:#ff6b35;border:none;color:#fff;padding:14px 22px;border-radius:30px;font-weight:900;font-size:16px;margin:6px;cursor:pointer;width:100%}
+.btn2{background:#222;color:#fff;border:1px solid #444}.btnG{background:#1db954}
+.bed{width:100%;height:180px;background:#222;border-radius:15px;position:relative;overflow:hidden;margin:10px 0}
+.blanket{position:absolute;left:10%;right:10%;bottom:0;height:110px;background:#ff6b35;border-radius:20px 20px 0 0;transition:.6s}
+.blanket.move{transform:translateY(-12px) rotate(1deg) scale(1.02)}
+.pillow{position:absolute;left:15%;top:15px;width:70px;height:30px;background:#fff;border-radius:10px}
+.pillow2{left:auto;right:15%}
+.music{font-size:13px;color:#aaa}
+.choice{display:none}
+</style></head>
+<body>
+<div class="top"><h1>❤️ LOVE IN ELDORET</h1><p>A Code Movie by Bravin LA • Part 1 & 2</p></div>
+<img class="poster" src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800" alt="Love">
+<div id="player"></div>
+<div style="padding:0 15px 30px"><button class="btn" onclick="startMovie()">▶ PLAY MOVIE</button>
+<p class="music">🎵 Best with sound on • Shot in Eldoret • 5 Scenes</p></div>
+<audio id="song" loop src="https://cdn.pixabay.com/download/audio/2023/09/26/audio_5b2e2b2b2a.mp3"></audio>
+<script>
+let scenes=[
+{ s:"SCENE 1 - MEETING AT MARKET", t:`<span class="name">BRAVIN:</span> Excuse me, you dropped this.<br><span class="name">AMINA:</span> I didn't drop anything.<br><span class="name">BRAVIN:</span> You dropped your smile. I had to return it.<br><span class="name">AMINA:</span> (laughs) That line is so old.<br><span class="name">BRAVIN:</span> But it worked, you smiled. I'm Bravin.`},
+{ s:"SCENE 2 - FIRST DATE - CHIPS MAYAI", t:`<span class="name">AMINA:</span> So Bravin, what do you really do?<br><span class="name">BRAVIN:</span> I build things. Apps, music, movies... I want to be big, from Eldoret.<br><span class="name">AMINA:</span> I like that. Most boys here just talk.<br><span class="name">BRAVIN:</span> I don't just talk. I show. (holds her hand)`},
+{ s:"SCENE 3 - FIGHT", t:`<span class="name">AMINA:</span> You promised you would come! I waited 2 hours!<br><span class="name">BRAVIN:</span> I was working, Amina! For us!<br><span class="name">AMINA:</span> Maybe I don't want to understand anymore.<br><i>She hangs up. Bravin looks hurt.</i>`},
+{ s:"SCENE 4 - BLANKET NIGHT - THE APOLOGY", t:`<span class="name">BRAVIN:</span> I'm sorry. I was stupid.<br><span class="name">AMINA:</span> (whisper) Shhh... come here.<br><i>She pulls blanket over both. Camera stays far.</i><div class="bed"><div class="pillow"></div><div class="pillow pillow2"></div><div class="blanket" id="blanket"></div></div><span class="name">AMINA:</span> (under blanket, giggling) Wait... your hand is cold.<br><span class="name">BRAVIN:</span> Sorry, sorry.<br><i>Blanket moves slowly, then still, then moves again. Her hand comes out, holds his hand.</i><br><span class="name">AMINA:</span> Don't go. Stay like this.`},
+{ s:"SCENE 5 - MORNING AFTER - KEVIN CALLS", t:`<i>Morning. Sun. Phone rings LOUD.</i><br><span class="name">AMINA:</span> It's Kevin. My ex.<br><span class="name">BRAVIN:</span> You still talk to him?<br><span class="name">AMINA:</span> No! He keeps calling!<br><span class="name">AMINA:</span> I choose you. Last night, today, tomorrow.`},
+];
+let i=0;
+function startMovie(){ i=0; document.getElementById('song').play().catch(()=>{}); show(); }
+function show(){
+  let c=scenes[i];
+  let html=`<div class="card"><div class="scene">${c.s}</div><div class="dialog">${c.t}</div>`;
+  if(i<scenes.length-1) html+=`<button class="btn" onclick="next()">NEXT SCENE ➡️</button>`;
+  else html+=`<div style="text-align:center"><h3>💔 WHO DOES AMINA CHOOSE?</h3><button class="btn btnG" onclick="ending('BRAVIN')">❤️ CHOOSE BRAVIN</button><button class="btn btn2" onclick="ending('KEVIN')">💔 CHOOSE KEVIN</button></div>`;
+  html+=`</div>`;
+  document.getElementById('player').innerHTML=html;
+  if(i===3){ setInterval(()=>{ let b=document.getElementById('blanket'); if(b) b.classList.toggle('move'); },900); }
+  window.scrollTo({top:300,behavior:'smooth'});
+}
+function next(){ i++; show(); }
+function ending(who){
+  let txt = who==='BRAVIN' ? `<h2>❤️ SHE CHOSE BRAVIN!</h2><p class="dialog">AMINA: I choose you. Every day.<br>BRAVIN: I choose you too.<br><i>They kiss. Camera moves to Eldoret sunset.</i><br><br><b>THE END - PART 3 COMING SOON</b></p>` : `<h2>💔 SHE CHOSE KEVIN!</h2><p class="dialog">AMINA: I'm sorry Bravin...<br>BRAVIN: (heartbroken) I built this whole movie for you...<br><i>Bravin walks away in Eldoret rain.</i><br><br><b>THE END - SAD ENDING</b></p>`;
+  document.getElementById('player').innerHTML=`<div class="card">${txt}<button class="btn" onclick="startMovie()">🔁 WATCH AGAIN</button></div>`;
+}
+</script></body></html>
